@@ -1,0 +1,352 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,microtype,placeins}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\VV}{\Phi_{\mathrm{VV}}}
+\newcommand{\BCG}{\Phi_{\mathrm{BCG}}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\R}{\mathbb{R}}
+
+\title[Truncated $\ell_{2/3}$ quasinorm and inverse $K$-functional]{Direct comparisons between a truncated two-thirds quasinorm and an inverse interpolation functional}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{46B70, 26D15, 62G10, 68Q32}
+\keywords{Peetre $K$-functional, truncated $\ell_{2/3}$ quasinorm, real interpolation, identity testing, fractional deletion}
+
+\begin{document}
+
+\begin{abstract}
+For every probability sequence $q$ on finite or countable support, we prove direct two-sided analytic inequalities comparing the largest-coordinate-deleted, tail-truncated $\ell_{2/3}$ quasinorm $\Phi_{\mathrm{VV}}(q, \delta)$ with the inverse Peetre $K$-functional $\Phi_{\mathrm{BCG}}(q, \eta) = \kappa_q^{-1}(1 - 2\eta)$ for $(\ell_1, \ell_2)$. Explicitly, $\Phi_{\mathrm{VV}}(q, \delta) \le \Phi_{\mathrm{BCG}}(q, \eta) / (1 - 2\eta / \delta)$ whenever $0 < 2\eta < \delta < 1$, and $\Phi_{\mathrm{BCG}}(q, \eta) \le (1 + [\Phi_{\mathrm{VV}}(q, \delta) / (4(2\eta - \tau_q(\delta)))]^2)^{1/2}$ whenever $0 < \delta < 2\eta < 1$. Specializing gives $\Phi_{\mathrm{VV}}(q, \varepsilon) \le \frac{9}{8}\Phi_{\mathrm{BCG}}(q, \varepsilon / 18)$ and $\Phi_{\mathrm{BCG}}(q, \varepsilon) \le (1 + [4\Phi_{\mathrm{VV}}(q, \varepsilon / 16) / (31\varepsilon)]^2)^{1/2}$ for $0 < \varepsilon < 1/2$, without invoking statistical testing bounds. We prove sharpness of the constant $1/4$ in the actual-tail inequality and give explicit families ruling out parameter-free or sublinear-$1/\eta$ strengthenings.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+Let $q = (q_i)_{i \ge 1}$ be a probability sequence arranged in nonincreasing order (padding finite distributions with zeros). For a tail-deletion budget $0 < \delta < 1$, define the whole-coordinate cutoff index, retained vector, and omitted tail mass by
+\[
+m_q(\delta) = \min\Bigl\{j \ge 1 : \sum_{i > j} q_i \le \delta\Bigr\}, \qquad
+r_q(\delta) = (q_2, \dots, q_{m_q(\delta)}), \qquad
+\tau_q(\delta) = \sum_{i > m_q(\delta)} q_i \le \delta,
+\]
+taking $r_q(\delta)$ to be empty when $m_q(\delta) = 1$. Thus $r_q(\delta)$ removes one largest entry and the longest terminal segment of total mass at most $\delta$, without renormalization. Define the truncated $\ell_{2/3}$ quasinorm
+\[
+\VV(q, \delta) = \norm{r_q(\delta)}_{2/3} = \Bigl(\sum_{i = 2}^{m_q(\delta)} q_i^{2/3}\Bigr)^{3/2}.
+\]
+On the interpolation side, let $\kappa_q(t) = \inf_{a + b = q}(\norm{a}_1 + t \norm{b}_2)$ ($a \in \ell_1$, $b \in \ell_2$, $t \ge 0$, with $\kappa_q(0) = 0$) be the Peetre $K$-functional for the pair $(\ell_1, \ell_2)$, and for $0 < \eta < 1/2$ define its generalized inverse
+\[
+\BCG(q, \eta) = \inf\bigl\{t \ge 0 : \kappa_q(t) \ge 1 - 2\eta\bigr\}.
+\]
+
+Both functionals govern instance-optimal identity testing of a known discrete distribution $q$ at proximity $\varepsilon$: Valiant and Valiant~\cite{VV2017} characterized the sample complexity $n(q, \varepsilon)$ through $\VV$, whereas Blais, Canonne, and Gur~\cite[Theorems~30 and~33]{BCG2017} characterized $n(q, \varepsilon)$ through $\BCG$. As surveyed in Canonne~\cite[equations~(1) and~(3)]{Canonne2024}, combining the opposite statistical upper and lower bounds indirectly forces qualitative comparisons between $\VV$ and $\BCG$, yet~\cite[Section~4 and Section~5, Open Question~2]{Canonne2024} (and earlier~\cite{MO2019}) noted a near-point-mass gap in the statistical argument and asked for a completely direct analytic proof. Nilsson and Peetre~\cite[Theorem~1 and Remark~3]{NP1986} characterized the clipped optimal decomposition of the $(L^1, L^2)$ $K$-functional, but did not relate its inverse to $\VV$. Here we supply a short, self-contained analytic proof of both comparisons—valid on finite and countable support—with explicit constants.
+
+\begin{theorem}[Direct two-sided comparison]\label{thm:main}
+Let $q$ be any probability sequence on finite or countable support.
+\begin{enumerate}
+\item Whenever $0 < 2\eta < \delta < 1$,
+\begin{equation}\label{eq:lower}
+\VV(q, \delta) \le \frac{\BCG(q, \eta)}{1 - 2\eta / \delta}.
+\end{equation}
+\item Whenever $0 < \eta < 1/2$ and $0 < \delta < 2\eta$,
+\begin{equation}\label{eq:upper}
+\BCG(q, \eta)
+\le \sqrt{1 + \Bigl(\frac{\VV(q, \delta)}{4(2\eta - \tau_q(\delta))}\Bigr)^2}
+\le \sqrt{1 + \Bigl(\frac{\VV(q, \delta)}{4(2\eta - \delta)}\Bigr)^2}.
+\end{equation}
+\end{enumerate}
+Moreover, the constant $1/4$ in the actual-tail inequality of~\eqref{eq:upper} is sharp across probability vectors.
+\end{theorem}
+
+\begin{corollary}[Comparisons at Canonne's parameters]\label{cor:original}
+For every probability sequence $q$ and every $0 < \varepsilon < 1/2$,
+\begin{equation}\label{eq:cor}
+\VV(q, \varepsilon) \le \frac{9}{8}\BCG(q, \varepsilon / 18), \qquad
+\BCG(q, \varepsilon) \le \sqrt{1 + \Bigl(\frac{4\VV(q, \varepsilon / 16)}{31\varepsilon}\Bigr)^2}.
+\end{equation}
+In particular, $\VV(q, \varepsilon) \lesssim \max\{\varepsilon, \BCG(q, \varepsilon / 18)\}$ and $\BCG(q, \varepsilon) \lesssim \max\{1, \VV(q, \varepsilon / 16) / \varepsilon\}$.
+\end{corollary}
+
+\begin{proof}
+Substitute $(\eta, \delta) = (\varepsilon / 18, \varepsilon)$ into~\eqref{eq:lower} and $(\eta, \delta) = (\varepsilon, \varepsilon / 16)$ into~\eqref{eq:upper} (using $4(2 - 1/16) = 31/4$), and apply $\sqrt{1 + x^2} \le 1 + x$.
+\end{proof}
+
+Intuitively, why do the two functionals compare cleanly once the deletion parameter $\delta$ sits on opposite sides of $2\eta$? By primal--dual clipping (Lemma~\ref{lem:inverse}), $\BCG(q, \eta)$ equals the minimum $\ell_2$-norm of a fractional coverage vector $z \in [0, 1]^{\mathbb{N}}$ leaving uncovered mass $\sum_i q_i(1 - z_i) \le 2\eta$. When $2\eta < \delta$, Markov's inequality implies that the optimal coverage vector $y$ must exceed $\alpha = 1 - 2\eta / \delta$ on a prefix containing all but at most $\delta$ of the mass; the prefix length $L$ therefore bounds both the retained support $m_q(\delta)$ and $\VV(q, \delta)^2 \le L \le \norm{y}_2^2 / \alpha^2$. Conversely, when $\delta < 2\eta$, reserving $z_1 = 1$ for the largest entry and $z_i = 0$ for the deleted tail leaves positive budget $d = 2\eta - \tau_q(\delta)$ to cover $r_q(\delta)$ fractionally; choosing $z_i = \min(1, c r_i^{1/3})$ turns the scalar inequality $u(1 - c u)_+ \le 1/(4 c)$ directly into an $\ell_2$ norm proportional to $\norm{r_q(\delta)}_{2/3} / (4 d)$ (Lemma~\ref{lem:quarter}). Figure~\ref{fig:envelope} illustrates the resulting two-parameter enclosure across 96 rational distributions, and Table~\ref{tab:notation} summarizes the notation.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of notation.}
+\label{tab:notation}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{.24\textwidth}p{.70\textwidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$q = (q_i)_{i \ge 1}, N$ & Nonincreasing probability sequence (padded with zeros) and support size $N$ \\
+$m_q(\delta), r_q(\delta), \tau_q(\delta)$ & Whole-coordinate cutoff index, retained vector $(q_2, \dots, q_m)$, and omitted tail mass \\
+$\VV(q, \delta)$ & Truncated quasinorm $\norm{r_q(\delta)}_{2/3} = (\sum_{i = 2}^{m_q(\delta)} q_i^{2/3})^{3/2}$ \\
+$\kappa_q(t), \BCG(q, \eta)$ & $(\ell_1, \ell_2)$ $K$-functional and generalized inverse $\inf\{t \ge 0 : \kappa_q(t) \ge 1 - 2\eta\}$ \\
+$\lambda, h, y, z$ & Coverage multiplier, clipping height $h = 1/\lambda$, dual optimizer $y_i = \min(1, \lambda q_i)$, and feasible coverage vector $z$ \\
+$H_k, Q_k$ & Prefix mass $\sum_{i \le k} q_i$ ($H_0 = 0$) and squared tail $\sum_{i > k} q_i^2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_two_parameter_comparison_envelope.pdf}
+\caption{Two-parameter comparison envelopes across 96 rational probability vectors at $\eta = 1/16$ (uniform, Zipf, two-spike, geometric, and the equality witness $(3/4, (1/16)^{\times 4})$ marked by a star). (a) Lower comparison~\eqref{eq:lower} at $\delta_+ = 1/4$: every point satisfies $\BCG \ge \VV / 2$. (b) Upper comparison~\eqref{eq:upper} at $\delta_- = 1/32$ (vertical scale logarithmic): every point lies below the budget envelope $\sqrt{1 + (8\VV / 3)^2}$, with vertical bars showing the sharper actual-tail bound.}
+\label{fig:envelope}
+\end{figure}
+
+\section{Primal--dual certificate for the inverse functional}\label{sec:cert}
+
+We begin with a discrete primal--dual characterization of $\BCG(q, \eta)$ that operates directly on finite or countably infinite support (the continuous function-space analogue appears in~\cite[Theorem~1 and Remark~3]{NP1986}).
+
+\begin{lemma}[Clipping certificate on countable support]\label{lem:inverse}
+Let $0 < \eta < 1/2$ and put $s = 1 - 2\eta \in (0, 1)$. There exists a unique $\lambda > 0$ solving
+\begin{equation}\label{eq:lambda}
+\sum_{i \ge 1} q_i \min(1, \lambda q_i) = s.
+\end{equation}
+With $y_i = \min(1, \lambda q_i)$, we have $y \in \ell_2$ and
+\begin{equation}\label{eq:coverage}
+\BCG(q, \eta) = \norm{y}_2 = \min\Bigl\{\norm{z}_2 : z \in \ell_2,\; 0 \le z_i \le 1,\; \sum_{i \ge 1} q_i(1 - z_i) \le 2\eta\Bigr\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Define $F(\lambda) = \sum_{i \ge 1} q_i \min(1, \lambda q_i)$ for $\lambda \ge 0$. Because $0 \le q_i \min(1, \lambda q_i) \le q_i$ and $\sum q_i = 1$, dominated convergence implies that $F$ is continuous on $[0, \infty)$ with $F(0) = 0$ and $\lim_{\lambda \to \infty} F(\lambda) = 1$. Whenever $F(\lambda) < 1$, at least one positive coordinate satisfies $\lambda q_i < 1$, so $F$ is strictly increasing on $\{F < 1\}$. Hence~\eqref{eq:lambda} has a unique solution $\lambda > 0$. Since $0 \le y_i \le \lambda q_i$ and $q \in \ell_1 \subset \ell_2$, we have $y \in \ell_2$.
+
+Set $t = \norm{y}_2$, $h = 1 / \lambda$, $b_i = \min(q_i, h) = y_i / \lambda$, and $a_i = q_i - b_i \ge 0$. Then $a \in \ell_1$, $b \in \ell_2$, $y = \lambda b$, and $a_i > 0$ implies $y_i = 1$. Hence
+\begin{equation}\label{eq:cert}
+s = \sum_{i \ge 1} q_i y_i = \norm{a}_1 + \lambda \norm{b}_2^2 = \norm{a}_1 + t \norm{b}_2.
+\end{equation}
+For any decomposition $q = a' + b'$ with $a' \in \ell_1$ and $b' \in \ell_2$, absolute convergence, $\norm{y}_\infty \le 1$, and Cauchy--Schwarz yield
+\[
+s = \sum_{i \ge 1} (a'_i + b'_i) y_i \le \norm{a'}_1 + t \norm{b'}_2,
+\]
+so $\kappa_q(t) = s$ by~\eqref{eq:cert}. If $0 \le u < t$, then $b \ne 0$ (as $t = \lambda \norm{b}_2 > 0$) and $\kappa_q(u) \le \norm{a}_1 + u \norm{b}_2 = s - (t - u)\norm{b}_2 < s$. Monotonicity of $\kappa_q$ therefore gives $\BCG(q, \eta) = t = \norm{y}_2$.
+
+Finally, any feasible $z \in \ell_2$ in~\eqref{eq:coverage} satisfies $s \le \sum_i q_i z_i = \sum_i a_i z_i + \sum_i b_i z_i \le \norm{a}_1 + \norm{b}_2 \norm{z}_2$; comparing with~\eqref{eq:cert} forces $\norm{z}_2 \ge t$, with equality at $z = y$.
+\end{proof}
+
+\begin{remark}[Endpoints $\eta = 0$ and $\eta = 1/2$]
+At $\eta = 1/2$, $\BCG(q, 1/2) = 0$. At $\eta = 0$, the extended inverse equals $\sqrt{N}$ if $q$ has finite support size $N$ (attained by $z_i = \mathbf{1}_{q_i > 0}$, while for $t < \sqrt{N}$ setting $b_i = h \le \min_{q_i > 0} q_i$ on the support gives $\kappa_q(t) \le 1 - N h + t h \sqrt{N} < 1$) and $+\infty$ for countably infinite support (taking the same construction on any $N > t^2$ positive coordinates).
+\end{remark}
+
+Figure~\ref{fig:clipping} contrasts the continuous clipping threshold $h = 1 / \lambda$ of Lemma~\ref{lem:inverse} against the whole-coordinate tail deletion of $\VV$.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_primal_dual_clipped_profile.pdf}
+\caption{Primal clipping, dual saturation, and whole-coordinate tail deletion for $q = (1/2, 1/4, 1/8, 1/16, 1/32, 1/32)$ at $\eta = 1/16$. (a) Clipping height $h = 11/64$ splits $q = a + b$. (b) Multiplier $\lambda = 64/11$ produces $y = (1, 1, 8/11, 4/11, 2/11, 2/11)$ with $\norm{y}_2 = \sqrt{30/11}$. (c) For $\delta = 1/16$, $\VV$ removes $q_1$ and the last two whole coordinates ($m = 4, \tau = 1/16$).}
+\label{fig:clipping}
+\end{figure}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proofs}
+
+\begin{proof}[Proof of the lower comparison~\eqref{eq:lower}]
+Assume $0 < 2\eta < \delta < 1$, let $y$ be the optimizer from Lemma~\ref{lem:inverse}, and put $\alpha = 1 - 2\eta / \delta \in (0, 1)$. Define $A = \{i \ge 1 : y_i \ge \alpha\}$. Because $y \in \ell_2$ and both $q$ and $y$ are nonincreasing, $A$ is a finite prefix. Moreover,
+\[
+(1 - \alpha) \sum_{i \notin A} q_i \le \sum_{i \notin A} q_i(1 - y_i) \le 2\eta,
+\]
+so $\sum_{i \notin A} q_i \le 2\eta / (1 - \alpha) = \delta < 1$. In particular $A$ is nonempty; write $A = \{1, \dots, L\}$. Minimality in the definition of $m_q(\delta)$ gives $m_q(\delta) \le L$. For any nonnegative vector $x$ of length at most $L$, H\"older's inequality yields
+\[
+\sum_i x_i^{2/3} \le \Bigl(\sum_i x_i\Bigr)^{2/3} L^{1/3}, \qquad \text{hence} \qquad \norm{x}_{2/3} \le \norm{x}_1 \sqrt{L}.
+\]
+Applying this to $r_q(\delta) = (q_2, \dots, q_{m_q(\delta)})$ (which has length at most $L - 1 < L$ and $\ell_1$-norm at most $1$; or quasinorm $0$ if empty) gives
+\[
+\VV(q, \delta) \le \sqrt{L} \le \frac{\norm{y}_2}{\alpha} = \frac{\BCG(q, \eta)}{1 - 2\eta / \delta}. \qedhere
+\]
+\end{proof}
+
+For the reverse inequality, we isolate the core finite-dimensional fractional deletion estimate.
+
+\begin{lemma}[Optimal fractional deletion]\label{lem:quarter}
+Let $r$ be a finite nonnegative vector and let $d > 0$. There exists $z$ with $0 \le z_i \le 1$ such that
+\begin{equation}\label{eq:quarter}
+\sum_i r_i(1 - z_i) \le d, \qquad \norm{z}_2 \le \frac{\norm{r}_{2/3}}{4 d}.
+\end{equation}
+The constant $1/4$ cannot be improved uniformly over $r$ and $d$.
+\end{lemma}
+
+\begin{proof}
+If $r = 0$, take $z = 0$. Otherwise put $S = \sum_i r_i^{2/3} > 0$, $c = S / (4 d)$, and $z_i = \min(1, c r_i^{1/3})$. For every $u \ge 0$,
+\[
+u(1 - c u)_+ \le \frac{1}{4 c},
+\]
+since $\frac{1}{4 c} - u(1 - c u) = c(u - \frac{1}{2 c})^2 \ge 0$ when $0 \le c u \le 1$ and the left side vanishes for $c u > 1$. Applying this to $u = r_i^{1/3}$ gives
+\[
+\sum_i r_i(1 - z_i) = \sum_i r_i^{2/3} \cdot r_i^{1/3}(1 - c r_i^{1/3})_+ \le \frac{S}{4 c} = d.
+\]
+Simultaneously,
+\[
+\norm{z}_2^2 \le \sum_i c^2 r_i^{2/3} = c^2 S = \frac{S^3}{16 d^2} = \frac{\norm{r}_{2/3}^2}{16 d^2}.
+\]
+To see sharpness, take $r_i = M / n$ for $1 \le i \le n$ and $d = M / 2$. Any feasible $z$ satisfies $\sum_{i = 1}^n z_i \ge n / 2$, so Cauchy--Schwarz forces $\norm{z}_2 \ge \sqrt{n} / 2 = \norm{r}_{2/3} / (4 d)$, attained by $z_i \equiv 1 / 2$.
+\end{proof}
+
+\begin{proof}[Proof of the upper comparison~\eqref{eq:upper} and sharpness]
+Let $0 < \eta < 1/2$ and $0 < \delta < 2\eta$. Put $m = m_q(\delta)$, $r = r_q(\delta)$, and $\tau = \tau_q(\delta) \le \delta < 2\eta$, so $d = 2\eta - \tau > 0$. Apply Lemma~\ref{lem:quarter} to $(r, d)$ and extend $z$ to all coordinates by $z_1 = 1$ and $z_i = 0$ for $i > m$. Then $z \in \ell_2$, $0 \le z_i \le 1$, the total uncovered mass is at most $d + \tau = 2\eta$, and
+\[
+\norm{z}_2^2 \le 1 + \frac{\norm{r}_{2/3}^2}{16(2\eta - \tau)^2}.
+\]
+Lemma~\ref{lem:inverse} yields the first inequality of~\eqref{eq:upper}, and $\tau \le \delta$ gives the second.
+
+For sharpness across probability vectors, take $q = (3/4, 1/16, 1/16, 1/16, 1/16)$, $\eta = 1/16$, and $\delta = 1/32$. No positive tail is deleted ($\tau = 0$), so $r = (1/16)^{\times 4}$ and $\VV(q, 1/32) = 1/2$. In Lemma~\ref{lem:inverse}, $\lambda = 8$ gives $y = (1, 1/2, 1/2, 1/2, 1/2)$, covered mass $3/4 + 4(1/16)(1/2) = 7/8 = 1 - 2\eta$, and
+\[
+\BCG(q, 1/16)^2 = 2 = 1 + \Bigl(\frac{1/2}{4(1/8)}\Bigr)^2,
+\]
+attaining exact equality in the first inequality of~\eqref{eq:upper}.
+\end{proof}
+
+Both proofs operate directly on countable support with no finite-prefix renormalization limit required.
+
+\section{Exact finite formula, obstructions, and computational checks}\label{sec:obstructions}
+
+For any finite probability vector with $N$ positive entries, write $H_k = \sum_{i \le k} q_i$ ($H_0 = 0$) and $Q_k = \sum_{i > k} q_i^2$. If exactly the first $k \in \{0, \dots, N - 1\}$ coordinates of $y$ in Lemma~\ref{lem:inverse} are saturated ($y_i = 1$), then~\eqref{eq:lambda}--\eqref{eq:coverage} solve explicitly as
+\begin{equation}\label{eq:finite}
+\lambda = \frac{1 - 2\eta - H_k}{Q_k}, \qquad \BCG(q, \eta)^2 = k + \frac{(1 - 2\eta - H_k)^2}{Q_k},
+\end{equation}
+characterized by $\lambda > 0$, $\lambda q_k \ge 1$ (for $k > 0$), and $\lambda q_{k + 1} \le 1$. Table~\ref{tab:exact} records six exact reference evaluations, including truncation boundaries and the five-atom equality witness.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact reference values of $\BCG(q, \eta)^2$ and $\VV(q, \delta)$ (exponents indicate multiplicities).}
+\label{tab:exact}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+$q$ & $\eta$ & $\delta$ & $\BCG(q, \eta)^2$ & $\VV(q, \delta)$ & $\tau$ \\
+\midrule
+$(1)$ & $1/10$ & $1/10$ & $16/25$ & $0$ & $0$ \\
+$(1/4)^{\times 4}$ & $1/10$ & $1/4$ & $64/25$ & $\sqrt{2}/2$ & $1/4$ \\
+$(1/2, 1/3, 1/6)$ & $1/10$ & $1/6$ & $206/125$ & $1/3$ & $1/6$ \\
+$(1/2, 1/3, 1/6)$ & $1/4$ & $1/2$ & $9/14$ & $0$ & $1/2$ \\
+$(3/4, 1/4)$ & $1/20$ & $1/4$ & $34/25$ & $0$ & $1/4$ \\
+$(3/4, (1/16)^{\times 4})$ & $1/16$ & $1/32$ & $2$ & $1/2$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We next record why none of the structural features of Theorem~\ref{thm:main} can be dropped. As noted by Pinelis~\cite{MO2019}, the point mass $q = (1, 0, \dots)$ has $\VV(q, \delta) = 0$ while $\BCG(q, \eta) = 1 - 2\eta$, showing that the constant baseline $1$ in~\eqref{eq:upper} is unavoidable. Two further explicit families rule out matching-parameter lower bounds ($\delta = \eta$) and sublinear $1 / \eta^\beta$ upper bounds (Figure~\ref{fig:obstructions}).
+
+\begin{proposition}[Parameter separation is necessary]\label{prop:shift}
+There is no universal constant $C > 0$ such that $\VV(q, \eta) \le C \max\{1, \BCG(q, \eta)\}$ for all probability sequences $q$ and all $0 < \eta < 1/2$.
+\end{proposition}
+
+\begin{proof}
+Fix $\eta = 1/10$ and, for each integer $j \ge 1$, set $q^{(j)} = \bigl(17/20, (1 / (20 j^2))^{\times 3 j^2}\bigr)$. Under tail budget $\delta = 1/10$, exactly $2 j^2$ small coordinates are removed and $j^2$ are retained, so $\VV(q^{(j)}, 1/10) = (j^2 (20 j^2)^{-2/3})^{3/2} = j / 20 \to \infty$. On the other hand, $Q_0 = \frac{289}{400} + \frac{3}{400 j^2}$ gives $\lambda = \frac{4/5}{Q_0}$ with $\lambda q_1 = \frac{272 j^2}{289 j^2 + 3} < 1$, so $k = 0$ in~\eqref{eq:finite} and $\BCG(q^{(j)}, 1/10)^2 = \frac{256 j^2}{289 j^2 + 3} < 1$ uniformly in $j$.
+\end{proof}
+
+\begin{proposition}[Linear $1/\eta$ scaling is sharp]\label{prop:power}
+There exist no universal constant $C > 0$ (independent of $q$ and $\eta$) and exponent $\beta < 1$ such that $\BCG(q, \eta) \le C \max\{1, \VV(q, \eta / 16) / \eta^\beta\}$ holds for all probability sequences $q$ and all $0 < \eta < 1/2$.
+\end{proposition}
+
+\begin{proof}
+For each integer $j \ge 1$, set $\eta_j = 1 / (16 j)$ and $q^{(j)} = \bigl(1 - \frac{1}{4 j}, (\frac{1}{16 j^3})^{\times 4 j^2}\bigr)$. Choosing $\lambda = 8 j^3$ in Lemma~\ref{lem:inverse} gives $y_1 = 1$ and $y_i = 1/2$ on all $4 j^2$ small entries, with covered mass $1 - \frac{1}{4 j} + \frac{1}{8 j} = 1 - 2\eta_j$. Hence $\BCG(q^{(j)}, \eta_j) = \sqrt{1 + j^2} \ge j$. Meanwhile, even without any tail deletion, the $\ell_{2/3}$ quasinorm of all $4 j^2$ small entries equals $(4 j^2 (16 j^3)^{-2/3})^{3/2} = 1 / 2$, so $\VV(q^{(j)}, \eta_j / 16) \le 1 / 2$ (and $\VV(q^{(j)}, \eta_j) = 3\sqrt{3} / 16$). Thus the right-hand side grows at most like $j^\beta = o(j)$, a contradiction.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_sharpness_and_obstruction_families.pdf}
+\caption{Sharpness and obstruction families ($V = \VV$, $B = \BCG$). (a) On $(3/4, (1/16)^{\times 4})$, $1 + (C V / d)^2 = 1 + 16 C^2$ reaches $B^2 = 2$ precisely at $C = 1/4$. (b) Proposition~\ref{prop:shift} ($1 \le j \le 64$): $V = j/20$ diverges while $B < 1$. (c) Proposition~\ref{prop:power} ($1 \le j \le 64$, log--log): $B = \sqrt{1 + j^2}$ grows linearly in $j$ while $V(q, \eta_j / 16) \le 1/2$.}
+\label{fig:obstructions}
+\end{figure}
+
+Two standalone Python scripts in the public archive check the formulas and inequalities across finite rational grids and infinite geometric sequences (strictly as numerical evidence, not as a proof): \texttt{explore.py} verifies 2,232 exact rational inverse certificates over integer-partition distributions of denominator at most 13, cross-checks 90 vectors against constrained quadratic-program and $K$-functional optimizers (maximum discrepancy $< 4 \times 10^{-13}$), checks 15,040 instances of~\eqref{eq:lower}, 27,072 instances of~\eqref{eq:upper}, and 9,024 specialized bounds across 752 structured and random vectors, and verifies the genuinely infinite distribution $q_i = 2^{-i}$ at five parameter values; \texttt{audit.py} constructs 251 normalized integer-cube distributions $q_i = a_i^3 / \sum_j a_j^3$ where both $\VV^2$ and $\BCG^2$ are exact rational numbers, verifying 4,769 lower comparisons and 9,036 upper comparisons in zero-tolerance rational arithmetic.
+
+Open questions remaining beyond Theorem~\ref{thm:main} include finding the sharpest universal constants in~\eqref{eq:lower} and in the budget-only inequality of~\eqref{eq:upper}, characterizing the critical boundary $\delta = 2\eta$, and addressing the remaining statistical identity-testing questions in~\cite{Canonne2024}.
+
+\FloatBarrier
+
+\section*{Acknowledgements and funding}
+
+This paper builds directly on the identity-testing functionals and open comparison problem formulated by G.~Valiant and P.~Valiant~\cite{VV2017}, E.~Blais, C.~L.~Canonne, and T.~Gur~\cite{BCG2017}, and C.~L.~Canonne~\cite{Canonne2024,MO2019}, as well as the classical $(L^1, L^2)$ interpolation clipping of P.~Nilsson and J.~Peetre~\cite{NP1986}. While the functionals, the statistical motivation, the continuous clipping decomposition, and the point-mass obstruction~\cite{MO2019} appeared earlier, the countable-support inverse certificate (Lemma~\ref{lem:inverse}), the sharp $1/4$ fractional-deletion lemma (Lemma~\ref{lem:quarter}), the direct two-sided comparison bounds (Theorem~\ref{thm:main} and Corollary~\ref{cor:original}), the five-atom equality witness, and the obstruction families (Propositions~\ref{prop:shift}--\ref{prop:power}) are new contributions of this work. Research, literature checks, and computational verification were carried out by multiple AI agents, including Anthropic Claude, OpenAI Codex, and Google Gemini, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain Framework~\cite{BrainFramework}.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are acknowledged in the funding statement above.
+
+\section*{Data and code availability}
+
+The companion Zenodo record and public repository
+\url{https://github.com/yspennstate/direct-l23-k-functional-comparison}
+archive the LaTeX source, vector figures, and both standalone Python verification scripts (\texttt{explore.py} and \texttt{audit.py}). No external datasets were generated or analysed.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+This paper builds on the prior work of the human mathematicians cited in the references (including~\cite{Canonne2024,VV2017,BCG2017,NP1986,MO2019}), explicitly distinguishing existing literature results from the new contributions proved here. It was prepared during a multi-day, high-volume multi-agent research campaign (November--December 2026) under human oversight. The human author chose the problem, set the research agenda, guided the mathematical framing, and specified all research prompts, task specifications, and goals as author-directed instructions. Across the campaign, 2 coordinator sessions orchestrated 8 scoped worker sessions on this paper (within a parallel multi-machine campaign of over 100 agent sessions across 4 waves, including queued batch runs). These sessions spanned OpenAI Codex (model GPT-6.2), Anthropic Claude (Opus and Sonnet), and Google Gemini (Gemini 2.5 and Gemini 3.1 Pro).
+
+Work was decomposed into scoped subproblem briefs executed in parallel waves and reconciled through structured handoffs and shared research memory notes. Roles were separated by model family: OpenAI Codex sessions handled primary-source literature checks, proof drafting, sharpness and obstruction construction on small and boundary cases (including the five-atom equality witness and both asymptotic counterexample families), exact-rational Python scripts, and vector figure generation; fresh isolated OpenAI Codex and Google Gemini sessions performed 3 adversarial cold-referee passes; and Anthropic Claude and Google Gemini sessions handled exposition revision, notation auditing, and LaTeX typesetting. Every AI output was treated as an untrusted candidate draft and accepted only after cross-checking. Cross-family disagreements were resolved by re-deriving contested steps from first principles, and invalid candidate strengthenings (such as same-parameter bounds at $\delta = \eta$ or sublinear $1/\eta^\beta$ bounds) were refuted and discarded during review. Bibliographic citations and external theorem numbers were checked against primary sources (published proceedings and journal PDFs of~\cite{Canonne2024,VV2017,BCG2017,NP1986} and~\cite{MO2019}), verifying external theorem hypotheses verbatim to prevent fabricated or mismatched citations.
+
+Agents directly executed Python verification scripts combining exact rational arithmetic (tolerance $0$) and constrained optimization (discrepancy $< 4 \times 10^{-13}$) across 51136 cases of comparison checks on finite distributions ($1 \le N \le 200$, plus exact geometric infinite sequences $q_i = 2^{-i}$), 2232 partition-vector inverse certificates, and 13805 zero-tolerance integer-cube squared checks, re-deriving load-bearing numbers from scratch on small and boundary cases. No formal proof assistant was used for the proofs in this paper. All numerical checks and figures serve strictly as numerical evidence and not as a proof. The LaTeX manuscript, figures, notation table, and cross-references were compiled and checked for clean typesetting and layout, with all companion code preserved in the public archive above. Internal AI review does not constitute journal peer review or formal certification; every theorem is proved under its stated hypotheses, and open questions remain marked as open.
+
+The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation, and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{9}
+
+\bibitem{Canonne2024}
+C.~L.~Canonne,
+\emph{Open problem: Tight characterization of instance-optimal identity testing},
+Proceedings of the 37th Conference on Learning Theory (COLT), PMLR \textbf{247} (2024), 5312--5316,
+\url{https://proceedings.mlr.press/v247/canonne24a/canonne24a.pdf}.
+
+\bibitem{VV2017}
+G.~Valiant and P.~Valiant,
+\emph{An automatic inequality prover and instance optimal identity testing},
+SIAM J. Comput. \textbf{46} (2017), no.~1, 429--455,
+\href{https://doi.org/10.1137/151002526}{doi:10.1137/151002526}.
+
+\bibitem{BCG2017}
+E.~Blais, C.~L.~Canonne, and T.~Gur,
+\emph{Distribution testing lower bounds via reductions from communication complexity},
+32nd Computational Complexity Conference (CCC 2017), LIPIcs \textbf{79}, Art.~28, pp.~28:1--28:40,
+\href{https://doi.org/10.4230/LIPIcs.CCC.2017.28}{doi:10.4230/LIPIcs.CCC.2017.28}.
+
+\bibitem{NP1986}
+P.~Nilsson and J.~Peetre,
+\emph{On the $K$ functional between $L^1$ and $L^2$ and some other $K$ functionals},
+J. Approx. Theory \textbf{48} (1986), no.~3, 322--327,
+\href{https://doi.org/10.1016/0021-9045(86)90054-7}{doi:10.1016/0021-9045(86)90054-7}.
+
+\bibitem{MO2019}
+C.~L.~Canonne (question) and I.~Pinelis (answer),
+\emph{Relation between two different functionals: truncated two-thirds quasinorm and inverse $K$-functional},
+MathOverflow question 332062 (May 2019),
+\url{https://mathoverflow.net/questions/332062/}.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo,
+\emph{Math Brain Public Repository},
+GitHub repository at commit \texttt{44fc2652c52c},
+\url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c}, 2026.
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo,
+\emph{Math Brain},
+Zenodo, \href{https://doi.org/10.5281/zenodo.24150837}{doi:10.5281/zenodo.24150837},
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}, 2026.
+
+\bibitem{BrainFramework}
+Y.~Shmalo,
+\emph{Brain Framework Public Repository},
+GitHub repository at commit \texttt{adfee1819ee9},
+\url{https://github.com/yspennstate/brain-framework-public/tree/adfee1819ee9}, 2026.
+
+\end{thebibliography}
+
+\end{document}
