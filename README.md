@@ -1,6 +1,6 @@
 # Direct comparisons between a truncated two-thirds quasinorm and an inverse interpolation functional
 
-**Author:** Yitzchak Shmalo (Einstein Institute of Mathematics, The Hebrew University of Jerusalem)
+**Author:** Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem)
 
 ## Summary
 We prove direct two-sided analytic comparisons between the largest-coordinate-deleted, tail-truncated $\ell_{2/3}$ quasinorm $\Phi_{\mathrm{VV}}(q, \delta)$ and the inverse Peetre $K$-functional $\Phi_{\mathrm{BCG}}(q, \eta) = \kappa_q^{-1}(1 - 2\eta)$ for $(\ell_1, \ell_2)$ on finite and countable probability sequences, without invoking statistical testing bounds:
