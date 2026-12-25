@@ -1,5 +1,7 @@
 # Direct comparisons between a truncated two-thirds quasinorm and an inverse interpolation functional
 
+Zenodo: [doi:10.5281/zenodo.24722305](https://doi.org/10.5281/zenodo.24722305) (all versions).
+
 **Author:** Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem)
 
 ## Summary
